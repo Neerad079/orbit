@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330" role="img" aria-label="Animated approval workflows for timesheets and leave">
+  <style>
+    @keyframes ts0 {
+      0%, 3.333% { fill: #1b1f26; }
+      5.833%, 95.000% { fill: #c2c8d2; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes tst0 {
+      0%, 3.333% { fill: #9aa3b2; }
+      5.833%, 95.000% { fill: #14171c; }
+      100% { fill: #9aa3b2; }
+    }
+    .ts0 { animation: ts0 12.0s linear infinite; }
+    .tst0 { animation: tst0 12.0s linear infinite; }
+    @keyframes ts1 {
+      0%, 15.000% { fill: #1b1f26; }
+      17.500%, 95.000% { fill: #f5cf4e; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes tst1 {
+      0%, 15.000% { fill: #9aa3b2; }
+      17.500%, 95.000% { fill: #14171c; }
+      100% { fill: #9aa3b2; }
+    }
+    .ts1 { animation: ts1 12.0s linear infinite; }
+    .tst1 { animation: tst1 12.0s linear infinite; }
+    @keyframes ts2 {
+      0%, 26.667% { fill: #1b1f26; }
+      29.167%, 95.000% { fill: #7fd1a0; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes tst2 {
+      0%, 26.667% { fill: #9aa3b2; }
+      29.167%, 95.000% { fill: #14171c; }
+      100% { fill: #9aa3b2; }
+    }
+    .ts2 { animation: ts2 12.0s linear infinite; }
+    .tst2 { animation: tst2 12.0s linear infinite; }
+    @keyframes ts3 {
+      0%, 38.333% { fill: #1b1f26; }
+      40.833%, 95.000% { fill: #f5cf4e; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes tst3 {
+      0%, 38.333% { fill: #9aa3b2; }
+      40.833%, 95.000% { fill: #14171c; }
+      100% { fill: #9aa3b2; }
+    }
+    .ts3 { animation: ts3 12.0s linear infinite; }
+    .tst3 { animation: tst3 12.0s linear infinite; }
+    @keyframes lv0 {
+      0%, 51.667% { fill: #1b1f26; }
+      54.167%, 95.000% { fill: #f5cf4e; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes lvt0 {
+      0%, 51.667% { fill: #9aa3b2; }
+      54.167%, 95.000% { fill: #14171c; }
+      100% { fill: #9aa3b2; }
+    }
+    .lv0 { animation: lv0 12.0s linear infinite; }
+    .lvt0 { animation: lvt0 12.0s linear infinite; }
+    @keyframes lv1 {
+      0%, 63.333% { fill: #1b1f26; }
+      65.833%, 95.000% { fill: #7fd1a0; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes lvt1 {
+      0%, 63.333% { fill: #9aa3b2; }
+      65.833%, 95.000% { fill: #14171c; }
+      100% { fill: #9aa3b2; }
+    }
+    .lv1 { animation: lv1 12.0s linear infinite; }
+    .lvt1 { animation: lvt1 12.0s linear infinite; }
+    @keyframes lv2 {
+      0%, 75.000% { fill: #1b1f26; }
+      77.500%, 95.000% { fill: #c2c8d2; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes lvt2 {
+      0%, 75.000% { fill: #9aa3b2; }
+      77.500%, 95.000% { fill: #14171c; }
+      100% { fill: #9aa3b2; }
+    }
+    .lv2 { animation: lv2 12.0s linear infinite; }
+    .lvt2 { animation: lvt2 12.0s linear infinite; }
+  </style>
+  <rect width="980" height="330" rx="18" fill="#14171c"/>
+  <text x="30" y="40" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e4e7ec">Weekly timesheet</text><rect x="30.0" y="60" width="170.0" height="36" rx="18" class="ts0" stroke="#343b48" stroke-width="2"/><text x="115.0" y="83" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="tst0">DRAFT</text><path d="M214.0,78 h32 m-7,-5 l7,5 l-7,5" fill="none" stroke="#9aa3b2" stroke-width="2"/><text x="34.0" y="120" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">quarter-hour steps,</text><text x="34.0" y="137" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">max 24 h a day, no future dates</text><rect x="260.0" y="60" width="170.0" height="36" rx="18" class="ts1" stroke="#343b48" stroke-width="2"/><text x="345.0" y="83" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="tst1">SUBMITTED</text><path d="M444.0,78 h32 m-7,-5 l7,5 l-7,5" fill="none" stroke="#9aa3b2" stroke-width="2"/><text x="264.0" y="120" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">employee submits the week</text><rect x="490.0" y="60" width="170.0" height="36" rx="18" class="ts2" stroke="#343b48" stroke-width="2"/><text x="575.0" y="83" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="tst2">APPROVED</text><path d="M674.0,78 h32 m-7,-5 l7,5 l-7,5" fill="none" stroke="#9aa3b2" stroke-width="2"/><text x="494.0" y="120" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">or REJECTED with a reason;</text><text x="494.0" y="137" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">the employee fixes and resubmits</text><rect x="720.0" y="60" width="170.0" height="36" rx="18" class="ts3" stroke="#343b48" stroke-width="2"/><text x="805.0" y="83" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="tst3">CSV EXPORT</text><text x="724.0" y="120" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">HR payroll roll-up</text><text x="30" y="186" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#e4e7ec">Leave request</text><rect x="30.0" y="206" width="170.0" height="36" rx="18" class="lv0" stroke="#343b48" stroke-width="2"/><text x="115.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="lvt0">PENDING</text><path d="M214.0,224 h32 m-7,-5 l7,5 l-7,5" fill="none" stroke="#9aa3b2" stroke-width="2"/><text x="34.0" y="266" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">Mon-Fri, holidays skipped;</text><text x="34.0" y="283" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">overlap 409, low balance 422</text><rect x="260.0" y="206" width="170.0" height="36" rx="18" class="lv1" stroke="#343b48" stroke-width="2"/><text x="345.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="lvt1">APPROVED</text><path d="M444.0,224 h32 m-7,-5 l7,5 l-7,5" fill="none" stroke="#9aa3b2" stroke-width="2"/><text x="264.0" y="266" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">or REJECTED with a comment;</text><text x="264.0" y="283" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">HR can't approve their own</text><rect x="490.0" y="206" width="170.0" height="36" rx="18" class="lv2" stroke="#343b48" stroke-width="2"/><text x="575.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" class="lvt2">BALANCE -N</text><text x="494.0" y="266" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">deducted in the same</text><text x="494.0" y="283" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9aa3b2">transaction as the approval</text>
+</svg>

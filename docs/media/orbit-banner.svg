@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="Orbit: Employee Lifecycle Portal">
+  <style>
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin { animation: spin 8s linear infinite; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .rise { animation: rise .9s ease-out both; }
+    @keyframes glow { 0%, 100% { opacity: .35; } 50% { opacity: .8; } }
+    .glow { animation: glow 4s ease-in-out infinite; }
+    
+    @keyframes tl0-show {
+      0%, 1.188% { opacity: 0; }
+      1.250%, 22.500% { opacity: 1; }
+      24.688%, 100% { opacity: 0; }
+    }
+    @keyframes tl0-wipe {
+      0%, 1.250% { transform: translateX(0px); }
+      11.250%, 100% { transform: translateX(464.5px); }
+    }
+    .tl0 { animation: tl0-show 16.0s linear infinite; }
+    .tl0-c { animation: tl0-wipe 16.0s steps(51, end) infinite; }
+    .tl0-k { animation: tl0-caret 16.0s linear infinite; }
+    @keyframes tl0-caret {
+      0%, 1.250% { transform: translateX(0px); }
+      11.250%, 100% { transform: translateX(464.5px); }
+    }
+    @keyframes tl1-show {
+      0%, 26.188% { opacity: 0; }
+      26.250%, 47.500% { opacity: 1; }
+      49.687%, 100% { opacity: 0; }
+    }
+    @keyframes tl1-wipe {
+      0%, 26.250% { transform: translateX(0px); }
+      36.250%, 100% { transform: translateX(518.7px); }
+    }
+    .tl1 { animation: tl1-show 16.0s linear infinite; }
+    .tl1-c { animation: tl1-wipe 16.0s steps(57, end) infinite; }
+    .tl1-k { animation: tl1-caret 16.0s linear infinite; }
+    @keyframes tl1-caret {
+      0%, 26.250% { transform: translateX(0px); }
+      36.250%, 100% { transform: translateX(518.7px); }
+    }
+    @keyframes tl2-show {
+      0%, 51.188% { opacity: 0; }
+      51.250%, 72.500% { opacity: 1; }
+      74.688%, 100% { opacity: 0; }
+    }
+    @keyframes tl2-wipe {
+      0%, 51.250% { transform: translateX(0px); }
+      61.250%, 100% { transform: translateX(491.6px); }
+    }
+    .tl2 { animation: tl2-show 16.0s linear infinite; }
+    .tl2-c { animation: tl2-wipe 16.0s steps(54, end) infinite; }
+    .tl2-k { animation: tl2-caret 16.0s linear infinite; }
+    @keyframes tl2-caret {
+      0%, 51.250% { transform: translateX(0px); }
+      61.250%, 100% { transform: translateX(491.6px); }
+    }
+    @keyframes tl3-show {
+      0%, 76.188% { opacity: 0; }
+      76.250%, 97.500% { opacity: 1; }
+      99.688%, 100% { opacity: 0; }
+    }
+    @keyframes tl3-wipe {
+      0%, 76.250% { transform: translateX(0px); }
+      86.250%, 100% { transform: translateX(527.7px); }
+    }
+    .tl3 { animation: tl3-show 16.0s linear infinite; }
+    .tl3-c { animation: tl3-wipe 16.0s steps(58, end) infinite; }
+    .tl3-k { animation: tl3-caret 16.0s linear infinite; }
+    @keyframes tl3-caret {
+      0%, 76.250% { transform: translateX(0px); }
+      86.250%, 100% { transform: translateX(527.7px); }
+    }
+  </style>
+  <rect width="900" height="220" rx="18" fill="#14171c"/>
+  <rect x="0.5" y="0.5" width="899" height="219" rx="18" fill="none" stroke="#343b48"/>
+  <circle class="glow" cx="150" cy="110" r="92" fill="none" stroke="#f5cf4e" stroke-opacity=".18" stroke-dasharray="2 7"/>
+  
+  <g transform="translate(86,46)">
+    <circle cx="64.00" cy="64.00" r="58.00" fill="none" stroke="#e4e7ec" stroke-width="8.00"/>
+    <circle cx="64.00" cy="64.00" r="26.00" fill="#e4e7ec"/>
+    <g class="spin" style="transform-origin: 64.00px 64.00px"><circle cx="104.80" cy="31.20" r="14.40" fill="#f5cf4e" stroke="#14171c" stroke-width="6.00"/></g>
+  </g>
+  <g class="rise">
+    <text x="316" y="96" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-2" fill="#e4e7ec">Orbit</text>
+    <rect x="318" y="114" width="40" height="4" rx="2" fill="#f5cf4e"/>
+    <text x="370" y="120" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing=".5" fill="#9aa3b2">EMPLOYEE LIFECYCLE PORTAL</text>
+  </g>
+  
+  <g class="tl0">
+    <clipPath id="tl0-clip"><rect x="316" y="145" width="476.5" height="24.0"/></clipPath>
+    <g clip-path="url(#tl0-clip)">
+      <text x="318" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#9aa3b2" xml:space="preserve">onboarding  -&gt;  first-day checklist, verified by HR</text>
+      <rect class="tl0-c" x="317" y="145" width="468.5" height="24.0" fill="#14171c"/>
+    </g>
+  </g>
+  <g class="tl1">
+    <clipPath id="tl1-clip"><rect x="316" y="145" width="530.7" height="24.0"/></clipPath>
+    <g clip-path="url(#tl1-clip)">
+      <text x="318" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#9aa3b2" xml:space="preserve">timesheets  -&gt;  log the week, submit, approve, export CSV</text>
+      <rect class="tl1-c" x="317" y="145" width="522.7" height="24.0" fill="#14171c"/>
+    </g>
+  </g>
+  <g class="tl2">
+    <clipPath id="tl2-clip"><rect x="316" y="145" width="503.6" height="24.0"/></clipPath>
+    <g clip-path="url(#tl2-clip)">
+      <text x="318" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#9aa3b2" xml:space="preserve">leave       -&gt;  balances, holidays, one approval queue</text>
+      <rect class="tl2-c" x="317" y="145" width="495.6" height="24.0" fill="#14171c"/>
+    </g>
+  </g>
+  <g class="tl3">
+    <clipPath id="tl3-clip"><rect x="316" y="145" width="539.7" height="24.0"/></clipPath>
+    <g clip-path="url(#tl3-clip)">
+      <text x="318" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" fill="#9aa3b2" xml:space="preserve">offboarding -&gt;  notice period, exit clearance, sign-in off</text>
+      <rect class="tl3-c" x="317" y="145" width="531.7" height="24.0" fill="#14171c"/>
+    </g>
+  </g>
+</svg>

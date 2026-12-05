@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" role="img" aria-label="Animated state machine: ONBOARDING to ACTIVE to NOTICE_PERIOD to EXITED, with withdrawal back to ACTIVE">
+  <style>
+    @keyframes st0 {
+      0%, 1.875% { fill: #1b1f26; }
+      4.062%, 24.375% { fill: #f5cf4e; }
+      26.875%, 97.500% { fill: #222731; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes stt0 {
+      0%, 1.875% { fill: #9aa3b2; }
+      4.062%, 24.375% { fill: #14171c; }
+      26.875%, 97.500% { fill: #e4e7ec; }
+      100% { fill: #9aa3b2; }
+    }
+    .st0 { animation: st0 16.0s linear infinite; }
+    .stt0 { animation: stt0 16.0s linear infinite; }
+    @keyframes st1 {
+      0%, 25.000% { fill: #1b1f26; }
+      27.187%, 46.875% { fill: #f5cf4e; }
+      49.375%, 97.500% { fill: #222731; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes stt1 {
+      0%, 25.000% { fill: #9aa3b2; }
+      27.187%, 46.875% { fill: #14171c; }
+      49.375%, 97.500% { fill: #e4e7ec; }
+      100% { fill: #9aa3b2; }
+    }
+    .st1 { animation: st1 16.0s linear infinite; }
+    .stt1 { animation: stt1 16.0s linear infinite; }
+    @keyframes st2 {
+      0%, 47.500% { fill: #1b1f26; }
+      49.687%, 69.375% { fill: #f5cf4e; }
+      71.875%, 97.500% { fill: #222731; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes stt2 {
+      0%, 47.500% { fill: #9aa3b2; }
+      49.687%, 69.375% { fill: #14171c; }
+      71.875%, 97.500% { fill: #e4e7ec; }
+      100% { fill: #9aa3b2; }
+    }
+    .st2 { animation: st2 16.0s linear infinite; }
+    .stt2 { animation: stt2 16.0s linear infinite; }
+    @keyframes st3 {
+      0%, 70.000% { fill: #1b1f26; }
+      72.188%, 95.625% { fill: #f5cf4e; }
+      98.125%, 97.500% { fill: #222731; }
+      100% { fill: #1b1f26; }
+    }
+    @keyframes stt3 {
+      0%, 70.000% { fill: #9aa3b2; }
+      72.188%, 95.625% { fill: #14171c; }
+      98.125%, 97.500% { fill: #e4e7ec; }
+      100% { fill: #9aa3b2; }
+    }
+    .st3 { animation: st3 16.0s linear infinite; }
+    .stt3 { animation: stt3 16.0s linear infinite; }
+    @keyframes ar0 {
+      0%, 21.875% { stroke-dashoffset: 58.7; }
+      25.000%, 97.500% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 58.7; }
+    }
+    .ar0 { stroke-dasharray: 58.7; animation: ar0 16.0s ease-in-out infinite; }
+    @keyframes ar1 {
+      0%, 44.375% { stroke-dashoffset: 58.7; }
+      47.500%, 97.500% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 58.7; }
+    }
+    .ar1 { stroke-dasharray: 58.7; animation: ar1 16.0s ease-in-out infinite; }
+    @keyframes ar2 {
+      0%, 66.875% { stroke-dashoffset: 58.7; }
+      70.000%, 97.500% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 58.7; }
+    }
+    .ar2 { stroke-dasharray: 58.7; animation: ar2 16.0s ease-in-out infinite; }
+    @keyframes l00-show {
+      0%, 3.062% { opacity: 0; }
+      3.125%, 24.062% { opacity: 1; }
+      26.250%, 100% { opacity: 0; }
+    }
+    @keyframes l00-wipe {
+      0%, 3.125% { transform: translateX(0px); }
+      8.162%, 100% { transform: translateX(211.7px); }
+    }
+    .l00 { animation: l00-show 16.0s linear infinite; }
+    .l00-c { animation: l00-wipe 16.0s steps(23, end) infinite; }
+    .l00-k { animation: l00-caret 16.0s linear infinite; }
+    @keyframes l00-caret {
+      0%, 3.125% { transform: translateX(0px); }
+      8.162%, 100% { transform: translateX(211.7px); }
+    }
+    @keyframes l01-show {
+      0%, 6.188% { opacity: 0; }
+      6.250%, 24.062% { opacity: 1; }
+      26.250%, 100% { opacity: 0; }
+    }
+    @keyframes l01-wipe {
+      0%, 6.250% { transform: translateX(0px); }
+      15.625%, 100% { transform: translateX(507.9px); }
+    }
+    .l01 { animation: l01-show 16.0s linear infinite; }
+    .l01-c { animation: l01-wipe 16.0s steps(62, end) infinite; }
+    .l01-k { animation: l01-caret 16.0s linear infinite; }
+    @keyframes l01-caret {
+      0%, 6.250% { transform: translateX(0px); }
+      15.625%, 100% { transform: translateX(507.9px); }
+    }
+    @keyframes l02-show {
+      0%, 9.312% { opacity: 0; }
+      9.375%, 24.062% { opacity: 1; }
+      26.250%, 100% { opacity: 0; }
+    }
+    @keyframes l02-wipe {
+      0%, 9.375% { transform: translateX(0px); }
+      17.988%, 100% { transform: translateX(402.2px); }
+    }
+    .l02 { animation: l02-show 16.0s linear infinite; }
+    .l02-c { animation: l02-wipe 16.0s steps(49, end) infinite; }
+    .l02-k { animation: l02-caret 16.0s linear infinite; }
+    @keyframes l02-caret {
+      0%, 9.375% { transform: translateX(0px); }
+      17.988%, 100% { transform: translateX(402.2px); }
+    }
+    @keyframes l10-show {
+      0%, 26.188% { opacity: 0; }
+      26.250%, 46.562% { opacity: 1; }
+      48.750%, 100% { opacity: 0; }
+    }
+    @keyframes l10-wipe {
+      0%, 26.250% { transform: translateX(0px); }
+      33.763%, 100% { transform: translateX(374.2px); }
+    }
+    .l10 { animation: l10-show 16.0s linear infinite; }
+    .l10-c { animation: l10-wipe 16.0s steps(41, end) infinite; }
+    .l10-k { animation: l10-caret 16.0s linear infinite; }
+    @keyframes l10-caret {
+      0%, 26.250% { transform: translateX(0px); }
+      33.763%, 100% { transform: translateX(374.2px); }
+    }
+    @keyframes l11-show {
+      0%, 29.313% { opacity: 0; }
+      29.375%, 46.562% { opacity: 1; }
+      48.750%, 100% { opacity: 0; }
+    }
+    @keyframes l11-wipe {
+      0%, 29.375% { transform: translateX(0px); }
+      37.438%, 100% { transform: translateX(369.7px); }
+    }
+    .l11 { animation: l11-show 16.0s linear infinite; }
+    .l11-c { animation: l11-wipe 16.0s steps(45, end) infinite; }
+    .l11-k { animation: l11-caret 16.0s linear infinite; }
+    @keyframes l11-caret {
+      0%, 29.375% { transform: translateX(0px); }
+      37.438%, 100% { transform: translateX(369.7px); }
+    }
+    @keyframes l20-show {
+      0%, 48.688% { opacity: 0; }
+      48.750%, 69.062% { opacity: 1; }
+      71.250%, 100% { opacity: 0; }
+    }
+    @keyframes l20-wipe {
+      0%, 48.750% { transform: translateX(0px); }
+      56.812%, 100% { transform: translateX(410.3px); }
+    }
+    .l20 { animation: l20-show 16.0s linear infinite; }
+    .l20-c { animation: l20-wipe 16.0s steps(45, end) infinite; }
+    .l20-k { animation: l20-caret 16.0s linear infinite; }
+    @keyframes l20-caret {
+      0%, 48.750% { transform: translateX(0px); }
+      56.812%, 100% { transform: translateX(410.3px); }
+    }
+    @keyframes l21-show {
+      0%, 51.813% { opacity: 0; }
+      51.875%, 69.062% { opacity: 1; }
+      71.250%, 100% { opacity: 0; }
+    }
+    @keyframes l21-wipe {
+      0%, 51.875% { transform: translateX(0px); }
+      61.038%, 100% { transform: translateX(434.7px); }
+    }
+    .l21 { animation: l21-show 16.0s linear infinite; }
+    .l21-c { animation: l21-wipe 16.0s steps(53, end) infinite; }
+    .l21-k { animation: l21-caret 16.0s linear infinite; }
+    @keyframes l21-caret {
+      0%, 51.875% { transform: translateX(0px); }
+      61.038%, 100% { transform: translateX(434.7px); }
+    }
+    @keyframes l30-show {
+      0%, 71.187% { opacity: 0; }
+      71.250%, 95.312% { opacity: 1; }
+      97.500%, 100% { opacity: 0; }
+    }
+    @keyframes l30-wipe {
+      0%, 71.250% { transform: translateX(0px); }
+      79.587%, 100% { transform: translateX(428.4px); }
+    }
+    .l30 { animation: l30-show 16.0s linear infinite; }
+    .l30-c { animation: l30-wipe 16.0s steps(47, end) infinite; }
+    .l30-k { animation: l30-caret 16.0s linear infinite; }
+    @keyframes l30-caret {
+      0%, 71.250% { transform: translateX(0px); }
+      79.587%, 100% { transform: translateX(428.4px); }
+    }
+    @keyframes l31-show {
+      0%, 74.312% { opacity: 0; }
+      74.375%, 95.312% { opacity: 1; }
+      97.500%, 100% { opacity: 0; }
+    }
+    @keyframes l31-wipe {
+      0%, 74.375% { transform: translateX(0px); }
+      83.750%, 100% { transform: translateX(491.6px); }
+    }
+    .l31 { animation: l31-show 16.0s linear infinite; }
+    .l31-c { animation: l31-wipe 16.0s steps(60, end) infinite; }
+    .l31-k { animation: l31-caret 16.0s linear infinite; }
+    @keyframes l31-caret {
+      0%, 74.375% { transform: translateX(0px); }
+      83.750%, 100% { transform: translateX(491.6px); }
+    }
+    @keyframes l32-show {
+      0%, 77.437% { opacity: 0; }
+      77.500%, 95.312% { opacity: 1; }
+      97.500%, 100% { opacity: 0; }
+    }
+    @keyframes l32-wipe {
+      0%, 77.500% { transform: translateX(0px); }
+      84.600%, 100% { transform: translateX(312.8px); }
+    }
+    .l32 { animation: l32-show 16.0s linear infinite; }
+    .l32-c { animation: l32-wipe 16.0s steps(38, end) infinite; }
+    .l32-k { animation: l32-caret 16.0s linear infinite; }
+    @keyframes l32-caret {
+      0%, 77.500% { transform: translateX(0px); }
+      84.600%, 100% { transform: translateX(312.8px); }
+    }
+  </style>
+  <rect width="980" height="440" rx="18" fill="#14171c"/>
+  <text x="30" y="46" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#e4e7ec">Employee lifecycle</text>
+  <text x="30" y="68" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#9aa3b2">Every status change is enforced on the server and written to the audit log</text>
+  
+  <rect x="30.0" y="150" width="180" height="74" rx="37" class="st0" stroke="#343b48" stroke-width="2"/>
+  <text x="120.0" y="184" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="stt0">ONBOARDING</text>
+  <text x="120.0" y="204" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" class="stt0">new joiner</text>
+  <rect x="276.7" y="150" width="180" height="74" rx="37" class="st1" stroke="#343b48" stroke-width="2"/>
+  <text x="366.7" y="184" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="stt1">ACTIVE</text>
+  <text x="366.7" y="204" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" class="stt1">working</text>
+  <rect x="523.3" y="150" width="180" height="74" rx="37" class="st2" stroke="#343b48" stroke-width="2"/>
+  <text x="613.3" y="184" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="stt2">NOTICE_PERIOD</text>
+  <text x="613.3" y="204" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" class="stt2">serving notice</text>
+  <rect x="770.0" y="150" width="180" height="74" rx="37" class="st3" stroke="#343b48" stroke-width="2"/>
+  <text x="860.0" y="184" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700" class="stt3">EXITED</text>
+  <text x="860.0" y="204" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" class="stt3">read-only, sign-in off</text><line x1="214.0" y1="187.0" x2="272.7" y2="187.0" stroke="#343b48" stroke-width="2"/><line class="ar0" x1="214.0" y1="187.0" x2="272.7" y2="187.0" stroke="#f5cf4e" stroke-width="3"/><path d="M264.7,182.0 L272.7,187.0 L264.7,192.0" fill="none" stroke="#9aa3b2" stroke-width="2"/><line x1="460.7" y1="187.0" x2="519.3" y2="187.0" stroke="#343b48" stroke-width="2"/><line class="ar1" x1="460.7" y1="187.0" x2="519.3" y2="187.0" stroke="#f5cf4e" stroke-width="3"/><path d="M511.3,182.0 L519.3,187.0 L511.3,192.0" fill="none" stroke="#9aa3b2" stroke-width="2"/><line x1="707.3" y1="187.0" x2="766.0" y2="187.0" stroke="#343b48" stroke-width="2"/><line class="ar2" x1="707.3" y1="187.0" x2="766.0" y2="187.0" stroke="#f5cf4e" stroke-width="3"/><path d="M758.0,182.0 L766.0,187.0 L758.0,192.0" fill="none" stroke="#9aa3b2" stroke-width="2"/>
+  <path d="M613.3,150 C613.3,100 366.7,100 366.7,146" fill="none" stroke="#9aa3b2" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <path d="M361.7,138 L366.7,147 L371.7,138" fill="none" stroke="#9aa3b2" stroke-width="1.5"/>
+  <text x="490.0" y="106" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#9aa3b2">resignation withdrawn</text><rect x="30" y="266" width="920" height="150" rx="12" fill="#1b1f26" stroke="#343b48"/>
+  <g class="l00">
+    <clipPath id="l00-clip"><rect x="50" y="291" width="223.7" height="24.0"/></clipPath>
+    <g clip-path="url(#l00-clip)">
+      <text x="52" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#f5cf4e" xml:space="preserve">HR creates the employee</text>
+      <rect class="l00-c" x="51" y="291" width="215.7" height="24.0" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l01">
+    <clipPath id="l01-clip"><rect x="50" y="320.5" width="519.9" height="21.6"/></clipPath>
+    <g clip-path="url(#l01-clip)">
+      <text x="52" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#e4e7ec" xml:space="preserve">a login is made with a one-time password; onboarding tasks are</text>
+      <rect class="l01-c" x="51" y="320.5" width="511.9" height="21.6" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l02">
+    <clipPath id="l02-clip"><rect x="50" y="348.5" width="414.2" height="21.6"/></clipPath>
+    <g clip-path="url(#l02-clip)">
+      <text x="52" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#e4e7ec" xml:space="preserve">cloned from HR's template and verified one by one</text>
+      <rect class="l02-c" x="51" y="348.5" width="406.2" height="21.6" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l10">
+    <clipPath id="l10-clip"><rect x="50" y="291" width="386.2" height="24.0"/></clipPath>
+    <g clip-path="url(#l10-clip)">
+      <text x="52" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#f5cf4e" xml:space="preserve">last onboarding task VERIFIED  -&gt;  ACTIVE</text>
+      <rect class="l10-c" x="51" y="291" width="378.2" height="24.0" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l11">
+    <clipPath id="l11-clip"><rect x="50" y="320.5" width="381.7" height="21.6"/></clipPath>
+    <g clip-path="url(#l11-clip)">
+      <text x="52" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#e4e7ec" xml:space="preserve">now they log weekly timesheets and book leave</text>
+      <rect class="l11-c" x="51" y="320.5" width="373.7" height="21.6" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l20">
+    <clipPath id="l20-clip"><rect x="50" y="291" width="422.3" height="24.0"/></clipPath>
+    <g clip-path="url(#l20-clip)">
+      <text x="52" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#f5cf4e" xml:space="preserve">resignation ACCEPTED by HR  -&gt;  NOTICE_PERIOD</text>
+      <rect class="l20-c" x="51" y="291" width="414.3" height="24.0" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l21">
+    <clipPath id="l21-clip"><rect x="50" y="320.5" width="446.7" height="21.6"/></clipPath>
+    <g clip-path="url(#l21-clip)">
+      <text x="52" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#e4e7ec" xml:space="preserve">exit tasks generated; withdrawing goes back to ACTIVE</text>
+      <rect class="l21-c" x="51" y="320.5" width="438.7" height="21.6" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l30">
+    <clipPath id="l30-clip"><rect x="50" y="291" width="440.4" height="24.0"/></clipPath>
+    <g clip-path="url(#l30-clip)">
+      <text x="52" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700" fill="#f5cf4e" xml:space="preserve">every exit task done + HR completes  -&gt;  EXITED</text>
+      <rect class="l30-c" x="51" y="291" width="432.4" height="24.0" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l31">
+    <clipPath id="l31-clip"><rect x="50" y="320.5" width="503.6" height="21.6"/></clipPath>
+    <g clip-path="url(#l31-clip)">
+      <text x="52" y="334" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#e4e7ec" xml:space="preserve">account disabled, sessions expired, pending leave cancelled;</text>
+      <rect class="l31-c" x="51" y="320.5" width="495.6" height="21.6" fill="#1b1f26"/>
+    </g>
+  </g>
+  <g class="l32">
+    <clipPath id="l32-clip"><rect x="50" y="348.5" width="324.8" height="21.6"/></clipPath>
+    <g clip-path="url(#l32-clip)">
+      <text x="52" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="400" fill="#e4e7ec" xml:space="preserve">the record is kept, never hard-deleted</text>
+      <rect class="l32-c" x="51" y="348.5" width="316.8" height="21.6" fill="#1b1f26"/>
+    </g>
+  </g>
+</svg>

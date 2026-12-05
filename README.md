@@ -1,186 +1,210 @@
-# HRMS
+<div align="center">
 
+<img src="docs/media/orbit-banner.svg" alt="Orbit: Employee Lifecycle Portal" width="900">
 
+**One portal for the whole employee journey, from first day to last.**<br>
+HR onboards people, approves leave and weekly timesheets, and runs exits.<br>
+Employees log time, book leave and track their own checklists.
 
-## Getting started
+![Java 21](https://img.shields.io/badge/Java-21-1e2430?style=flat-square&labelColor=f2c744)
+![Spring Boot 4](https://img.shields.io/badge/Spring%20Boot-4-1e2430?style=flat-square&labelColor=f2c744)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-UI-1e2430?style=flat-square&labelColor=f2c744)
+![MySQL 8](https://img.shields.io/badge/MySQL-8%20%2B%20Flyway-1e2430?style=flat-square&labelColor=f2c744)
+![Spring Security](https://img.shields.io/badge/Spring%20Security-sessions%20%2B%20roles-1e2430?style=flat-square&labelColor=f2c744)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+<img src="docs/media/hero.gif" alt="A weekly time card fills up hour by hour and is stamped Approved" width="900">
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+[See it working](#see-it-working) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Reference](#reference)
 
-## Add your files
+</div>
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+---
 
+## See it working
+
+### Sign in
+Your account's role decides where you land, not the side you click. Password fields have show/hide and a Caps Lock warning.
+
+<img src="docs/media/login.gif" alt="Split sign-in for the People team and employees" width="100%">
+
+### HR overview
+What needs attention today: leave to decide, timesheets to approve, resignations and new joiners.
+
+<img src="docs/media/hr-dashboard.gif" alt="HR overview dashboard" width="100%">
+
+### Weekly timesheet
+Pick a project, log hours, submit the week. The server enforces the rules: quarter-hour steps, at most 24 h a day, no future dates.
+
+<img src="docs/media/timesheet.gif" alt="Employee logging hours on the weekly time card" width="100%">
+
+### Review, approve, export
+HR approves with an optional note or sends the week back with a reason, then exports the week to CSV for payroll.
+
+<img src="docs/media/approval.gif" alt="HR approving a timesheet" width="100%">
+
+### Leave
+Balances, holidays and one approval queue. The balance is deducted when HR approves.
+
+<img src="docs/media/leave.gif" alt="Applying for leave and HR approving it" width="100%">
+
+### Offboarding
+HR can't complete the exit until every clearance task is done. Then sign-in is switched off.
+
+<img src="docs/media/offboarding.gif" alt="Exit clearance and completing a separation" width="100%">
+
+### Dark mode
+Follows the system setting or your choice, with no light flash on load.
+
+<img src="docs/media/dark-mode.gif" alt="Switching to dark mode" width="100%">
+
+> Every name, email and number in these clips is made-up demo data. For a click-through tour of every phase, open [`docs/portal-walkthrough.html`](docs/portal-walkthrough.html) in a browser.
+
+---
+
+## How it works
+
+<div align="center">
+<img src="docs/media/request-flow.svg" alt="Animated diagram: a request goes from the browser through Spring Security, the controller, the service and JPA to MySQL, and back" width="900">
+</div>
+
+The things worth knowing:
+
+- **Security runs first.** Form login with BCrypt passwords and server-side sessions (one session per user). CSRF is enabled. URL rules by role, plus `@PreAuthorize` on services. New accounts must change their temporary password before they can do anything else (`MustChangePasswordFilter`).
+- **You can't act as someone else.** Employee self-service always gets the user from `CurrentUserService`, never from an id in the request.
+- **The database schema is versioned.** Flyway migrations `V1`–`V7` own every table, and Hibernate only *validates* the schema (`ddl-auto: validate`).
+- **Errors depend on who asked.** Browser pages get a styled 404/400 page (`UiExceptionHandler`). API calls get JSON `ApiErrorResponse` with `400 / 401 / 403 / 404 / 409 / 422` (`GlobalExceptionHandler`).
+- **Every important action is recorded.** Logins, lifecycle changes, approvals and balance updates go to `audit_log`. Email is optional and off by default. A mail outage never rolls back a business transaction.
+
+<div align="center">
+<img src="docs/media/lifecycle.svg" alt="Animated state machine: ONBOARDING to ACTIVE to NOTICE_PERIOD to EXITED" width="900">
+<br><br>
+<img src="docs/media/workflows.svg" alt="Animated approval flows for timesheets and leave" width="900">
+</div>
+
+<details>
+<summary><b>The exact rules</b> (onboarding, leave, offboarding, timesheets)</summary>
+
+1. **Onboarding.** Creating an employee sets `ONBOARDING`, creates a linked login with a 12-character temporary password (shown to HR once) and copies the onboarding task templates. When HR verifies the last task, the employee becomes `ACTIVE`.
+2. **Leave.** Only Mon–Fri count, and holidays are skipped. The request is blocked for an overlap (`409`), not enough balance (`422`), a past start date, a span across two years, or HR approving their own leave (`403`). Approval updates the request and deducts the balance in one `@Transactional`. Rejection needs a comment.
+3. **Offboarding.** Only `ACTIVE` employees with no open requests can resign. When HR accepts, the employee moves to `NOTICE_PERIOD` and exit tasks are created. Withdrawing the resignation goes back to `ACTIVE`. Completing needs zero pending exit tasks. It then sets `EXITED` and disables the login, ends active sessions and cancels pending leave, all in one go. Records are never hard-deleted.
+4. **Timesheets.** Hours go in quarter-hour steps, at most 24 h a day, with no future dates. Each entry has a work location (`ON_SITE` / `WFH`) and a billing type (`MONETIZED` / `NON_MONETIZED`). A week goes `DRAFT → SUBMITTED → APPROVED`, or `REJECTED` with a required comment and then resubmitted. HR manages the projects (charge codes) and gets a weekly roll-up and a payroll CSV export.
+
+</details>
+
+---
+
+## Quick start
+
+**You need:** JDK 21, MySQL 8 on `localhost:3306` (the `employee_db` database is created automatically), and nothing else. The Maven wrapper is included.
+
+**1. Set the first HR account.** There are no built-in credentials. If no HR account exists yet, the app refuses to start without these:
+
+```powershell
+$env:DEFAULT_HR_EMAIL = "you@example.com"; $env:DEFAULT_HR_PASSWORD = "<choose-a-strong-password>"   # 8+ characters
 ```
-cd existing_repo
-git remote add origin https://gitlab.khichad.com/internship/hrms.git
-git branch -M main
-git push -uf origin main
+
+**2. Run it** from `managment/`:
+
+```bash
+./mvnw spring-boot:run        # Windows: .\mvnw.cmd spring-boot:run
 ```
 
-## Integrate with your tools
+**3. Open** <http://localhost:8080/login> and sign in with that HR account. You can unset the two variables once the account exists.
 
-- [ ] [Set up project integrations](https://gitlab.khichad.com/internship/hrms/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
-# Orbit · Employee Lifecycle Portal
-
-> Formerly “HR Portal”. Renamed because the portal serves **employees and the People Team (HR)** equally, from onboarding to offboarding. The display name is configurable via `APP_BRAND_NAME`.
-
-A full-stack **Spring Boot 4** + **Java 21** + **Thymeleaf** + **MySQL 8 / Flyway** employee lifecycle portal covering the complete employee lifecycle from **onboarding** to **offboarding**, with **session-based role security** (`HR` and `EMPLOYEE`), **leave management**, **dashboards**, an **audit log**, and **optional email notifications**.
-
-> Interactive walkthrough of every phase (0-8), including the Phase 7 revamp, the Phase 8 time-card redesign with its QA results, a split-login demo and a timesheet simulator: open [`docs/portal-walkthrough.html`](docs/portal-walkthrough.html) in any browser.
+**Tests** run on in-memory H2 in MySQL mode, with the same Flyway migrations: `./mvnw test`
 
 ---
 
-## Table of Contents
+## Reference
 
-- [Architecture & Key Features](#architecture--key-features)
-- [Roles & Lifecycle Flows](#roles--lifecycle-flows)
-- [Database Schema & ER Diagram (Flyway V1–V7)](#database-schema--er-diagram-flyway-v1v7)
-- [Package Structure](#package-structure)
-- [Prerequisites & Local Setup](#prerequisites--local-setup)
-- [Environment Variables & First HR Account](#environment-variables--first-hr-account)
-- [How to Run](#how-to-run)
-- [UI Routes & REST API Endpoints](#ui-routes--rest-api-endpoints)
-- [Testing REST APIs with HTTP Basic & CSRF](#testing-rest-apis-with-http-basic--csrf)
-- [Automated Tests](#automated-tests)
+<details>
+<summary><b>Configuration</b> (environment variables)</summary>
 
----
-
-## Architecture & Key Features
-
-- **Server-Side Session Authentication (Spring Security):** Form login (`/login`), BCrypt password hashing, `HttpSession` + `SessionRegistryImpl` (`maximumSessions(1)`), session fixation migration, forced first-login password reset (`MustChangePasswordFilter`), and immediate active-session expiration on exit.
-- **Role-Based Access Control:** URL rules in `SecurityConfig` plus `@EnableMethodSecurity` (`@PreAuthorize`) on services. Employee self-service always derives identity from `CurrentUserService` (never client-supplied IDs).
-- **Schema Governance via Flyway (`ddl-auto: validate`):** Versioned migrations `V1`–`V7` own all tables and constraints; Hibernate strictly validates entities on startup.
-- **Strict Domain Modeling:** Enum state machines (`EmployeeStatus`, `LeaveStatus`, `SeparationStatus`, `TaskStatus`), `BigDecimal` salaries, `LocalDate` dates, immutable Java `record` DTOs, and soft exit (`EXITED` retained read-only, never hard-deleted).
-- **Dual Exception Handling:** `GlobalExceptionHandler` (`@RestControllerAdvice` scoped to `@RestController`) returns JSON `ApiErrorResponse` (`400`, `401`, `403`, `404`, `409`, `422`), while `UiExceptionHandler` renders styled Thymeleaf error views for `@Controller` pages.
-- **Audit Trail & Optional Email:** `AuditService` + `AuthAuditListener` persist login events, password changes, employee lifecycle transitions, leave approvals/rejections/cancellations, balance updates, onboarding completion, and separation decisions to `audit_log`. `EmailNotificationService` is disabled by default (`app.mail.enabled=false`) and catches `MailException` so SMTP outages never roll back business transactions.
-- **Weekly Timesheets (Phase 7):** Employees log date, project, hours (quarter-hour steps, max 24h/day, no future dates), work location (`ON_SITE` / `WFH`) and billing type (`MONETIZED` / `NON_MONETIZED`), then submit the week (`DRAFT → SUBMITTED → APPROVED`, or `REJECTED` with a required comment and resubmission). HR gets a weekly roll-up per employee, a review screen, monthly hours on each profile, and a payroll **CSV export**. Projects (charge codes) are HR-managed.
-- **Orbit UI (Phases 7-8):** A "time card" design system in `static/css/style.css`:
-  - graphite on steel with one signal-yellow accent;
-  - Bricolage Grotesque for titles and hour figures, Geist for interface text, Phosphor icons;
-  - a grouped sidebar shell (`fragments/navbar.html`) and a split HR/Employee sign-in;
-  - action-first dashboards, a shared weekly time-card component (`fragments/timecard.html`), and a name + status employee directory.
-- **Dark mode:** Follows the system setting by default; the sidebar and sign-in page have a toggle (System, Light, Dark) saved in the browser. `fragments/head.html` applies the saved theme before the first paint, so there is no light flash.
-- **Sign-in usability:** Every password field has a show/hide button (accessible `aria-pressed` toggle) and a Caps Lock warning, implemented in `static/js/orbit.js`.
-- **Friendly errors:** Unknown pages and hand-edited links (for example `?week=abc`) render a styled 404/400 page instead of a stack trace; API calls get JSON `400` responses.
-
----
-
-## Roles & Lifecycle Flows
-
-### Roles
-
-| Role | Access Scope | Landing Page (`GET /dashboard`) |
+| Variable | Default | Purpose |
 | :--- | :--- | :--- |
-| `HR` | Dashboards (`/ui/hr/dashboard`), Employee directory & soft-exit, Timesheet approvals, roll-up & CSV export, Projects, Leave approval queue, Holidays, Leave types & balances, Onboarding & template management, Offboarding & exit templates, Audit trail | `/ui/hr/dashboard` |
-| `EMPLOYEE` | Self-service portal (`/ui/me/dashboard`), Weekly timesheet, Profile (phone update only), Leave balances & requests, Onboarding tasks, Resignation & exit tasks | `/ui/me/dashboard` |
+| `SERVER_PORT` | `8080` | HTTP port |
+| `DB_URL` | `jdbc:mysql://localhost:3306/employee_db?...` | MySQL connection string |
+| `DB_USERNAME` / `DB_PASSWORD` | `root` / `password` | MySQL credentials |
+| `SEED_HR_ENABLED` | `true` | Create the first HR account if none exists |
+| `DEFAULT_HR_EMAIL` / `DEFAULT_HR_PASSWORD` | *(none, required on first start)* | First HR account (password 8+ characters) |
+| `APP_BRAND_NAME` / `APP_BRAND_TAGLINE` | `Orbit` / `Employee Lifecycle Portal` | Name shown in titles, sidebar and login |
+| `APP_MAIL_ENABLED` | `false` | Turn on email notifications |
+| `APP_MAIL_FROM` | `no-reply@orbit.local` | Sender address |
+| `MAIL_HOST` / `MAIL_PORT` | `localhost` / `1025` | SMTP server |
+| `MAIL_USERNAME` / `MAIL_PASSWORD` | *(empty)* | SMTP credentials |
+| `MAIL_SMTP_AUTH` / `MAIL_SMTP_STARTTLS` | `false` | SMTP auth and STARTTLS |
 
-### Employee Lifecycle State Machine
+</details>
 
-```text
-Employee created by HR ──► ONBOARDING ──(all onboarding_task VERIFIED)──► ACTIVE
-                                                                             │  ▲
-                                         (separation ACCEPTED)               │  │ (resignation WITHDRAWN)
-                                                                             ▼  │
-                                                                         NOTICE_PERIOD
-                                                                             │
-                                         (all exit_task DONE/VERIFIED        │
-                                          & HR completes separation)         ▼
-                                                                           EXITED (final, read-only,
-                                                                                   users.enabled = false,
-                                                                                   sessions expired,
-                                                                                   PENDING leaves CANCELLED)
+<details>
+<summary><b>Roles</b></summary>
+
+| Role | Can do | Lands on |
+| :--- | :--- | :--- |
+| `HR` | Dashboard, employee directory and soft exit, timesheet approvals, roll-up and CSV, projects, leave queue, holidays, leave types and balances, onboarding and exit templates, audit trail | `/ui/hr/dashboard` |
+| `EMPLOYEE` | Own dashboard, weekly timesheet, profile (phone only), leave balances and requests, onboarding tasks, resignation and exit tasks | `/ui/me/dashboard` |
+
+</details>
+
+<details>
+<summary><b>UI routes and REST API</b></summary>
+
+**Shared:** `GET /login`, `GET /dashboard` (redirects by role), `GET|POST /change-password`, `POST /logout`, `GET /api/csrf`.
+
+**HR** (`/ui/hr/**` and `/api/hr/**`, `ROLE_HR`)
+
+| Area | Web UI | REST API |
+| :--- | :--- | :--- |
+| Dashboard & audit | `/dashboard`, `/audit-logs` | `GET /dashboard`, `GET /audit-logs` |
+| Employees | `/employees`, `/employees/new`, `/employees/{id}`, `/employees/{id}/edit`, `POST .../status`, `POST .../deactivate` | `GET/POST /employees`, `GET/PUT/DELETE /employees/{id}`, `GET /employees/search` |
+| Leave & calendar | `/holidays`, `/leave-types`, `/leave-balances/allocate`, `/leave-balances/bulk-grant`, `/leaves`, `POST /leaves/{id}/approve\|reject` | `CRUD /holidays`, `CRUD /leave-types`, `GET/PUT /leave-balances`, `POST /leave-balances/bulk-grant`, `GET /leave-requests`, `POST /leave-requests/{id}/approve\|reject` |
+| Onboarding | `/onboarding`, `/onboarding/employees/{employeeId}`, `POST /onboarding/tasks/{taskId}/complete\|verify`, `/onboarding/templates` | `CRUD /onboarding/templates`, `GET /onboarding/overview`, `GET /onboarding/employees/{employeeId}/tasks`, `POST /onboarding/tasks/{taskId}/complete\|verify` |
+| Timesheets & projects | `/timesheets?week=`, `/timesheets/{id}`, `POST /timesheets/{id}/approve\|reject`, `/timesheets/export?week=`, `/projects`, `POST /projects/{id}/active` | `GET /timesheets?week=`, `GET /timesheets/{id}`, `POST /timesheets/{id}/approve\|reject`, `GET/POST /projects`, `PATCH /projects/{id}/active?value=` |
+| Offboarding | `/separations`, `/separations/{id}`, `POST /separations/{id}/accept\|reject\|start-clearance\|complete`, `/separations/templates` | `CRUD /exit-templates`, `GET /separations`, `GET /separations/{id}`, `POST /separations/{id}/accept\|reject\|start-clearance\|complete`, `POST /exit-tasks/{taskId}/complete\|verify` |
+
+**Employee** (`/ui/me/**` and `/api/me/**`, `ROLE_EMPLOYEE`)
+
+| Area | Web UI | REST API |
+| :--- | :--- | :--- |
+| Portal & account | `/dashboard`, `/profile`, `POST /profile/phone` | `GET /account`, `GET /dashboard`, `GET /profile` |
+| Timesheet | `/timesheet?week=`, `POST /timesheet/entries`, `POST /timesheet/entries/{id}/delete`, `POST /timesheet/submit` | `GET /projects`, `GET /timesheet?week=`, `POST /timesheet/entries`, `DELETE /timesheet/entries/{id}`, `POST /timesheet/submit?week=` |
+| Leave | `/leaves`, `POST /leaves/{id}/cancel` | `GET /holidays`, `GET /leave-types`, `GET /leave-balances`, `GET/POST /leaves`, `POST /leaves/{id}/cancel` |
+| Onboarding | `/onboarding`, `POST /onboarding/tasks/{taskId}/complete` | `GET /onboarding/tasks`, `POST /onboarding/tasks/{taskId}/complete` |
+| Separation | `/separation`, `POST /separation/{id}/withdraw`, `POST /separation/tasks/{taskId}/complete` | `GET/POST /separations`, `GET /separations/current`, `POST /separations/{id}/withdraw`, `POST /separations/tasks/{taskId}/complete` |
+
+**Calling the API with curl.** CSRF stays on, so mutating calls (`POST`, `PUT`, `DELETE`) need the token:
+
+```bash
+# 1. Get a CSRF token and keep the session cookie
+curl -c cookies.txt -u "$HR_EMAIL:$HR_PASSWORD" http://localhost:8080/api/csrf
+# -> {"headerName":"X-CSRF-TOKEN","parameterName":"_csrf","token":"<TOKEN>"}
+
+# 2. Send it back with the cookie
+curl -b cookies.txt -u "$HR_EMAIL:$HR_PASSWORD" -H "Content-Type: application/json" \
+  -H "X-CSRF-TOKEN: <TOKEN>" http://localhost:8080/api/hr/dashboard
 ```
 
-### Onboarding, Leave & Offboarding Rules
+Example requests and responses for the employee endpoints:
+[create](docs/screenshots/post_employee.svg) ·
+[list](docs/screenshots/get_all_employees.svg) ·
+[get by id](docs/screenshots/get_employee_by_id.svg) ·
+[update](docs/screenshots/put_update_employee.svg) ·
+[delete](docs/screenshots/delete_employee.svg)
 
-1. **Onboarding:** Creating an employee sets status `ONBOARDING`, provisions a linked `users` account with a 12-character temporary password (`must_change_password = true`, displayed once to HR), and clones `onboarding_task_template` rows. Once HR verifies the last `DONE` task, the employee promotes automatically to `ACTIVE`.
-2. **Leave Management:** Leave days count Mon–Fri excluding dates in `holiday`. Overlap (`PENDING`/`APPROVED` → `409`), insufficient balance (`422`), past start dates, cross-year spans, and HR self-approval (`403`) are blocked. Approval deducts balance and updates `leave_request` in one `@Transactional` boundary; rejection requires a comment.
-3. **Offboarding:** Only `ACTIVE` employees with zero open requests can submit a separation (`SUBMITTED`, `requested_last_day >= today`). HR accepts (`ACCEPTED`, employee → `NOTICE_PERIOD`, exit tasks generated from `exit_task_template`) or rejects with a comment. Employees may withdraw before `COMPLETED` (reverting `NOTICE_PERIOD → ACTIVE`). Completing separation (`IN_CLEARANCE → COMPLETED`) requires zero `PENDING` exit tasks and atomically sets `EXITED`, disables `users.enabled`, expires sessions via `SessionRegistry`, and cancels all `PENDING` leave requests.
+</details>
 
----
+<details>
+<summary><b>Database schema</b> (Flyway V1–V7 and ER diagram)</summary>
 
-## Database Schema & ER Diagram (Flyway V1–V7)
-
-| Migration | Tables Added / Seeded |
+| Migration | Adds |
 | :--- | :--- |
-| `V1__create_employee_table.sql` | `employee` (with self-referencing `manager_id` FK) |
-| `V2__create_users_table.sql` | `users` (nullable 1:1 `employee_id` FK for pure HR admins) |
-| `V3__create_leave_tables.sql` | `holiday`, `leave_type` (seeds 3 default types), `leave_balance`, `leave_request` |
-| `V4__create_onboarding_tables.sql` | `onboarding_task_template` (seeds 4 default tasks), `onboarding_task` |
-| `V5__create_offboarding_tables.sql` | `separation_request`, `exit_task_template` (seeds 4 default tasks), `exit_task` |
-| `V6__create_audit_log_table.sql` | `audit_log` (`ON DELETE SET NULL` FK to `users`) |
-| `V7__create_timesheet_tables.sql` | `project` (seeds `INT-BENCH`, `INT-LEARN`), `timesheet` (unique per employee + `week_start`), `timesheet_entry` (`ON DELETE CASCADE`) |
+| `V1` | `employee` (self-referencing `manager_id`) |
+| `V2` | `users` (optional 1:1 link to `employee`, so pure HR admins are possible) |
+| `V3` | `holiday`, `leave_type` (3 seeded), `leave_balance`, `leave_request` |
+| `V4` | `onboarding_task_template` (4 seeded), `onboarding_task` |
+| `V5` | `separation_request`, `exit_task_template` (4 seeded), `exit_task` |
+| `V6` | `audit_log` (`ON DELETE SET NULL` to `users`) |
+| `V7` | `project` (`INT-BENCH`, `INT-LEARN` seeded), `timesheet` (one per employee and week), `timesheet_entry` |
 
 ```mermaid
 erDiagram
@@ -218,7 +242,6 @@ erDiagram
         bigint manager_id FK
         date exit_date
     }
-
     users {
         bigint id PK
         varchar email UK
@@ -228,20 +251,17 @@ erDiagram
         boolean must_change_password
         bigint employee_id FK
     }
-
     holiday {
         bigint id PK
         date holiday_date UK
         varchar name
     }
-
     leave_type {
         bigint id PK
         varchar name UK
         int yearly_quota
         boolean carry_forward
     }
-
     leave_balance {
         bigint id PK
         bigint employee_id FK
@@ -250,7 +270,6 @@ erDiagram
         int allocated
         int used
     }
-
     leave_request {
         bigint id PK
         bigint employee_id FK
@@ -261,14 +280,12 @@ erDiagram
         varchar status
         bigint reviewed_by FK
     }
-
     onboarding_task_template {
         bigint id PK
         varchar title
         varchar owner
         int due_after_days
     }
-
     onboarding_task {
         bigint id PK
         bigint employee_id FK
@@ -278,7 +295,6 @@ erDiagram
         date due_date
         bigint verified_by FK
     }
-
     separation_request {
         bigint id PK
         bigint employee_id FK
@@ -286,14 +302,12 @@ erDiagram
         date approved_last_day
         varchar status
     }
-
     exit_task_template {
         bigint id PK
         varchar title
         varchar owner
         int due_after_days
     }
-
     exit_task {
         bigint id PK
         bigint employee_id FK
@@ -304,7 +318,6 @@ erDiagram
         date due_date
         bigint verified_by FK
     }
-
     audit_log {
         bigint id PK
         bigint actor_user_id FK
@@ -315,7 +328,6 @@ erDiagram
         varchar details
         timestamp created_at
     }
-
     project {
         bigint id PK
         varchar code UK
@@ -324,7 +336,6 @@ erDiagram
         varchar default_billing_type
         boolean active
     }
-
     timesheet {
         bigint id PK
         bigint employee_id FK
@@ -334,7 +345,6 @@ erDiagram
         bigint reviewed_by FK
         varchar reviewer_comment
     }
-
     timesheet_entry {
         bigint id PK
         bigint timesheet_id FK
@@ -347,140 +357,25 @@ erDiagram
     }
 ```
 
----
+</details>
 
-## Package Structure
+<details>
+<summary><b>Code layout</b></summary>
 
 ```text
 managment/src/main/java/employee/managment/
-├── ManagmentApplication.java
-├── audit/          # V6 audit log entity, AuditService, AuthAuditListener, HR Audit UI/REST
-├── auth/           # SecurityConfig, UserAccount, CustomUserDetailsService, SessionManagementService, PasswordService
-├── common/         # Shared enums (TaskOwner, TaskStatus), ApiErrorResponse, HomeController, Global & UI exception handlers
-├── dashboard/      # DashboardService, HrDashboard* & MeDashboard* controllers, KPI summary DTOs
-├── employee/       # Employee, EmployeeStatus, EmployeeService, EmployeeProfileService, HR & Me controllers
-├── leave/          # Holiday, LeaveType, LeaveBalance, LeaveRequest, WorkingDaysCalculator, LeaveRequestService, UI/REST
-├── notification/   # NotificationService & EmailNotificationService (Spring Mail, guarded by app.mail.enabled)
-├── onboarding/     # OnboardingTaskTemplate, OnboardingTask, OnboardingService, HR & Me UI/REST
-├── separation/     # SeparationRequest, ExitTaskTemplate, ExitTask, SeparationService, HR & Me UI/REST
-└── timesheet/      # Project, Timesheet, TimesheetEntry, TimesheetService, ProjectService, HR & Me UI/REST, CSV export
+├── audit/          audit_log entity, AuditService, AuthAuditListener, HR audit UI/REST
+├── auth/           SecurityConfig, MustChangePasswordFilter, user details, sessions, passwords
+├── common/         shared enums, ApiErrorResponse, global + UI exception handlers
+├── dashboard/      HR and employee dashboards, KPI summaries
+├── employee/       Employee, EmployeeStatus, EmployeeService, HR + self-service controllers
+├── leave/          holidays, leave types, balances, requests, WorkingDaysCalculator
+├── notification/   EmailNotificationService (only when app.mail.enabled=true)
+├── onboarding/     task templates, tasks, OnboardingService
+├── separation/     separation requests, exit task templates and tasks, SeparationService
+└── timesheet/      projects, timesheets, entries, TimesheetService, CSV export
 ```
 
----
+UI: Thymeleaf templates with one stylesheet (`static/css/style.css`): graphite on steel with a signal-yellow accent, Bricolage Grotesque + Geist, Phosphor icons. The sidebar, theme toggle and the weekly time card are shared fragments (`fragments/navbar.html`, `fragments/timecard.html`). Password show/hide and the Caps Lock warning live in `static/js/orbit.js`.
 
-## Prerequisites & Local Setup
-
-1. **Java 21 (JDK 21)**
-2. **MySQL 8.x** running on `localhost:3306` (`employee_db` is auto-created by JDBC URL `createDatabaseIfNotExist=true`, or create it manually: `CREATE DATABASE IF NOT EXISTS employee_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`)
-3. Bundled Maven Wrapper (`./mvnw` or `.\mvnw.cmd`)
-
----
-
-## Environment Variables & First HR Account
-
-On startup, `AdminUserSeeder` creates the first HR administrator from `DEFAULT_HR_EMAIL` and `DEFAULT_HR_PASSWORD` when `app.seed.hr.enabled=true` and that account does not exist yet.
-
-> **There are no built-in credentials.** Before the first start, set both variables yourself (password at least 8 characters). If no HR account exists and they are not set, the app refuses to start and says so. Once an HR account exists you can unset them.
->
-> ```powershell
-> $env:DEFAULT_HR_EMAIL = "you@example.com"; $env:DEFAULT_HR_PASSWORD = "<choose-a-strong-password>"
-> ```
-
-| Variable | Default (`application.yaml`) | Purpose |
-| :--- | :--- | :--- |
-| `SERVER_PORT` | `8080` | HTTP port |
-| `DB_URL` | `jdbc:mysql://localhost:3306/employee_db?...` | MySQL connection string |
-| `DB_USERNAME` | `root` | MySQL username |
-| `DB_PASSWORD` | `password` | MySQL password |
-| `SEED_HR_ENABLED` | `true` | Seed initial HR account when none exists |
-| `DEFAULT_HR_EMAIL` | *(none, required on first start)* | Initial HR admin email |
-| `DEFAULT_HR_PASSWORD` | *(none, required on first start)* | Initial HR admin password (8+ characters) |
-| `APP_MAIL_ENABLED` | `false` | Enable SMTP email delivery (`true` / `false`) |
-| `APP_BRAND_NAME` | `Orbit` | Product name shown in titles, sidebar and login |
-| `APP_BRAND_TAGLINE` | `Employee Lifecycle Portal` | Tagline under the brand name |
-| `APP_MAIL_FROM` | `no-reply@orbit.local` | Sender address |
-| `MAIL_HOST` | `localhost` | SMTP host |
-| `MAIL_PORT` | `1025` | SMTP port |
-| `MAIL_USERNAME` / `MAIL_PASSWORD` | *(empty)* | SMTP credentials |
-| `MAIL_SMTP_AUTH` / `MAIL_SMTP_STARTTLS` | `false` | SMTP auth & STARTTLS flags |
-
----
-
-## How to Run
-
-From the `managment/` directory:
-
-```powershell
-# Windows
-.\mvnw.cmd spring-boot:run
-```
-
-```bash
-# Linux / macOS
-./mvnw spring-boot:run
-```
-
-Open **`http://localhost:8080/login`** and sign in with the HR account you set through `DEFAULT_HR_EMAIL` / `DEFAULT_HR_PASSWORD`.
-
----
-
-## UI Routes & REST API Endpoints
-
-### Shared & Auth Routes
-
-| Access | Route | Description |
-| :--- | :--- | :--- |
-| Public | `GET /`, `GET /login` | Redirects / renders login page |
-| Authenticated | `GET /dashboard` | Role redirect (`/ui/hr/dashboard` or `/ui/me/dashboard`) |
-| Authenticated | `GET`, `POST /change-password` | Password update page |
-| Authenticated | `POST /logout`, `GET /api/csrf` | Session logout & CSRF token lookup |
-
-### HR Routes (`/ui/hr/**` & `/api/hr/**` — `ROLE_HR`)
-
-| Domain | Web UI (`/ui/hr/**`) | REST API (`/api/hr/**`) |
-| :--- | :--- | :--- |
-| **Dashboard & Audit** | `/dashboard`, `/audit-logs` | `GET /dashboard`, `GET /audit-logs` |
-| **Employees** | `/employees`, `/employees/new`, `/employees/{id}`, `/employees/{id}/edit`, `POST .../status`, `POST .../deactivate` | `GET/POST /employees`, `GET/PUT/DELETE /employees/{id}`, `GET /employees/search` |
-| **Leaves & Calendar** | `/holidays`, `/leave-types`, `/leave-balances/allocate`, `/leave-balances/bulk-grant`, `/leaves`, `POST /leaves/{id}/approve\|reject` | `CRUD /holidays`, `CRUD /leave-types`, `GET/PUT /leave-balances`, `POST /leave-balances/bulk-grant`, `GET /leave-requests`, `POST /leave-requests/{id}/approve\|reject` |
-| **Onboarding** | `/onboarding`, `/onboarding/employees/{employeeId}`, `POST /onboarding/tasks/{taskId}/complete\|verify`, `/onboarding/templates` | `CRUD /onboarding/templates`, `GET /onboarding/overview`, `GET /onboarding/employees/{employeeId}/tasks`, `POST /onboarding/tasks/{taskId}/complete\|verify` |
-| **Timesheets & Projects** | `/timesheets?week=`, `/timesheets/{id}`, `POST /timesheets/{id}/approve\|reject`, `/timesheets/export?week=` (CSV), `/projects`, `POST /projects/{id}/active` | `GET /timesheets?week=`, `GET /timesheets/{id}`, `POST /timesheets/{id}/approve\|reject`, `GET/POST /projects`, `PATCH /projects/{id}/active?value=` |
-| **Offboarding** | `/separations`, `/separations/{id}`, `POST /separations/{id}/accept\|reject\|start-clearance\|complete`, `/separations/templates` | `CRUD /exit-templates`, `GET /separations`, `GET /separations/{id}`, `POST /separations/{id}/accept\|reject\|start-clearance\|complete`, `POST /exit-tasks/{taskId}/complete\|verify` |
-
-### Employee Self-Service Routes (`/ui/me/**` & `/api/me/**` — `ROLE_EMPLOYEE`)
-
-| Domain | Web UI (`/ui/me/**`) | REST API (`/api/me/**`) |
-| :--- | :--- | :--- |
-| **Portal & Account** | `/dashboard`, `/profile`, `POST /profile/phone` | `GET /account`, `GET /dashboard`, `GET /profile` |
-| **Timesheet** | `/timesheet?week=`, `POST /timesheet/entries`, `POST /timesheet/entries/{id}/delete`, `POST /timesheet/submit` | `GET /projects`, `GET /timesheet?week=`, `POST /timesheet/entries`, `DELETE /timesheet/entries/{id}`, `POST /timesheet/submit?week=` |
-| **Leaves** | `/leaves`, `POST /leaves/{id}/cancel` | `GET /holidays`, `GET /leave-types`, `GET /leave-balances`, `GET/POST /leaves`, `POST /leaves/{id}/cancel` |
-| **Onboarding** | `/onboarding`, `POST /onboarding/tasks/{taskId}/complete` | `GET /onboarding/tasks`, `POST /onboarding/tasks/{taskId}/complete` |
-| **Separation** | `/separation`, `POST /separation/{id}/withdraw`, `POST /separation/tasks/{taskId}/complete` | `GET/POST /separations`, `GET /separations/current`, `POST /separations/{id}/withdraw`, `POST /separations/tasks/{taskId}/complete` |
-
----
-
-## Testing REST APIs with HTTP Basic & CSRF
-
-CSRF stays enabled for session-authenticated endpoints (including `/api/**` when called alongside HTTP Basic/cookies). For mutating API calls (`POST`, `PUT`, `DELETE`):
-
-```bash
-# 1. Fetch CSRF token & save session cookie (use your own HR email and password)
-curl -c cookies.txt -u "$HR_EMAIL:$HR_PASSWORD" http://localhost:8080/api/csrf
-# Response: {"headerName":"X-CSRF-TOKEN","parameterName":"_csrf","token":"<TOKEN>"}
-
-# 2. Send mutating request with cookie + X-CSRF-TOKEN header
-curl -b cookies.txt -u "$HR_EMAIL:$HR_PASSWORD" \
-  -H "Content-Type: application/json" \
-  -H "X-CSRF-TOKEN: <TOKEN>" \
-  http://localhost:8080/api/hr/dashboard
-```
-
----
-
-## Automated Tests
-
-Tests run against an in-memory **H2** database configured in **MySQL compatibility mode** (`application-test.yaml`) with **Flyway V1–V7** and `ddl-auto: validate` enabled:
-
-```powershell
-cd managment
-.\mvnw.cmd test
-```
+</details>

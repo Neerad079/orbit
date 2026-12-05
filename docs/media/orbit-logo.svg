@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" role="img" aria-label="Orbit logo">
+  <style>
+    .ink { fill: #1e2430; stroke: #1e2430; }
+    .cut { stroke: #ffffff; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #e4e7ec; stroke: #e4e7ec; } .cut { stroke: #0d1117; } }
+  </style>
+  <circle cx="16" cy="16" r="14.5" class="ink" style="fill:none" stroke-width="2"/>
+  <circle cx="16" cy="16" r="6.5" class="ink" stroke-width="0"/>
+  <circle cx="26.2" cy="7.8" r="3.6" fill="#f2c744" class="cut" stroke-width="1.5"/>
+</svg>
